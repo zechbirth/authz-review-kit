@@ -2,7 +2,7 @@
 
 A dependency-free, offline Python CLI for reviewing authorization evidence from systems you own or are explicitly authorized to assess. Transform an agreed access policy into manual test cases, record the actual decisions, compare them with the expected decisions, and report discrepancies.
 
-**This is an evidence-review tool, not a vulnerability scanner.** It never sends requests or executes actions against targets. A human or a separate, authorized test harness must determine and record the actual access outcome.
+**This is an evidence-review tool, not a vulnerability scanner.** The core CLI never sends requests or executes actions against targets. A human or a separate, authorized test harness must determine and record the actual access outcome.
 
 ## Quick start
 
@@ -63,6 +63,20 @@ Exit codes: 0 for successful processing; 1 when `gate` detects review blockers; 
 - Reports contain identifiers from the supplied plan. Use synthetic or pseudonymous identifiers, and never commit real credentials, personal data or confidential evidence.
 - The redaction command masks recognized JSON field names only. It cannot guarantee that free-form text, identifiers or unusual field names are safe to share.
 - The gate checks completeness and policy consistency, not the validity or authenticity of externally recorded observations.
+
+## Optional GitHub integration
+
+The offline `reviewkit` commands remain unchanged. The separate `github_integration` module uses the official GitHub REST API to associate locally prepared review results with a public pull request and its commit information. It performs one read-only HTTPS GET against `api.github.com`, requires no API token, and never writes to GitHub.
+
+```sh
+python -m github_integration zechbirth/authz-review-kit 10 examples/plan.json examples/results-pass.json
+```
+
+The resulting JSON includes the repository, PR number, state, head SHA, merge SHA and review gate outcome. The evidence association is supplied by the reviewer; this does not prove that the observations were collected against the commit.
+
+Public repositories only. GitHub rate limits and network availability apply. The integration fails closed on API errors or review blockers. Do not include private data in exported reports.
+
+See [GitHub REST API: Get a pull request](https://docs.github.com/en/rest/pulls/pulls#get-a-pull-request).
 
 ## Development
 
