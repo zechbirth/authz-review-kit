@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "CASE-00001",
+    "observed": "allow"
+  },
+  {
+    "case_id": "CASE-00002",
+    "observed": "allow"
+  },
+  {
+    "case_id": "CASE-00003",
+    "observed": "allow"
+  },
+  {
+    "case_id": "CASE-00004",
+    "observed": "allow"
+  }
+]
