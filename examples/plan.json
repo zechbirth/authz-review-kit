@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "CASE-00001",
+    "principal": "viewer",
+    "resource": "sample-record",
+    "action": "read",
+    "expected": "allow"
+  },
+  {
+    "case_id": "CASE-00002",
+    "principal": "viewer",
+    "resource": "sample-record",
+    "action": "delete",
+    "expected": "deny"
+  },
+  {
+    "case_id": "CASE-00003",
+    "principal": "admin",
+    "resource": "sample-record",
+    "action": "read",
+    "expected": "allow"
+  },
+  {
+    "case_id": "CASE-00004",
+    "principal": "admin",
+    "resource": "sample-record",
+    "action": "delete",
+    "expected": "allow"
+  }
+]

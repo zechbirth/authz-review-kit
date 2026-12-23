@@ -1,0 +1,30 @@
+{
+  "principals": [
+    "viewer",
+    "admin"
+  ],
+  "resources": [
+    "sample-record"
+  ],
+  "actions": [
+    "read",
+    "delete"
+  ],
+  "allow": [
+    [
+      "viewer",
+      "sample-record",
+      "read"
+    ],
+    [
+      "admin",
+      "sample-record",
+      "read"
+    ],
+    [
+      "admin",
+      "sample-record",
+      "delete"
+    ]
+  ]
+}
